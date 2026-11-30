@@ -105,7 +105,18 @@ def _dashboard_resumen_impl(request):
     num_adelantos = adelantos_activos.count()
 
     # 5. Productos con stock bajo (stock_actual <= stock_minimo y stock_minimo > 0)
-    stock_filter = {} if fincas_ids is None else {'bodega__finca__id__in': fincas_ids}
+    # Bodega no tiene FK a Finca; es Finca quien apunta a Bodega (related_name='fincas').
+    # Para filtrar stocks por finca del usuario obtenemos las bodegas de esas fincas.
+    if fincas_ids is None:
+        stock_filter = {}
+    else:
+        from ..models import Finca as _Finca
+        bodegas_ids = list(
+            _Finca.objects.filter(id__in=fincas_ids, bodega__isnull=False)
+            .values_list('bodega_id', flat=True)
+            .distinct()
+        )
+        stock_filter = {'bodega__id__in': bodegas_ids}
     stocks_bajos = (
         StockFinca.objects
         .filter(stock_minimo__gt=0, stock_actual__lte=F('stock_minimo'), **stock_filter)
