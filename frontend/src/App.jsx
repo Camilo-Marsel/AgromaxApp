@@ -128,15 +128,15 @@ function App() {
 
           {/* Labores */}
           <Route path="/labores" element={<P><LaboresList /></P>} />
-          <Route path="/labores/nueva" element={<P admin><LaborForm /></P>} />
-          <Route path="/labores/:id/editar" element={<P admin><LaborForm /></P>} />
-          <Route path="/labores/:id/precios" element={<P admin><LaborPrecios /></P>} />
-          <Route path="/labores/insumos" element={<P admin><LaborInsumos /></P>} />
+          <Route path="/labores/nueva" element={<P modify><LaborForm /></P>} />
+          <Route path="/labores/:id/editar" element={<P modify><LaborForm /></P>} />
+          <Route path="/labores/:id/precios" element={<P modify><LaborPrecios /></P>} />
+          <Route path="/labores/insumos" element={<P modify><LaborInsumos /></P>} />
 
           {/* Fincas */}
           <Route path="/fincas" element={<P><FincasList /></P>} />
-          <Route path="/fincas/nueva" element={<P admin><FincaForm /></P>} />
-          <Route path="/fincas/:id/editar" element={<P admin><FincaForm /></P>} />
+          <Route path="/fincas/nueva" element={<P modify><FincaForm /></P>} />
+          <Route path="/fincas/:id/editar" element={<P modify><FincaForm /></P>} />
           <Route path="/fincas/:id/lotes" element={<P><FincaLotes /></P>} />
 
           {/* Registros */}
